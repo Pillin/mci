@@ -1,0 +1,167 @@
+/* ── Search bar ── */
+.search-bar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-bar__icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  padding-left: var(--space-2);
+}
+
+.search-bar input[type="text"] {
+  border: none;
+  border-radius: 0;
+  padding: var(--space-2) var(--space-3);
+  flex: 1;
+  min-width: 0;
+  box-shadow: none;
+}
+.search-bar input[type="text"]:focus { box-shadow: none; }
+
+.search-bar select {
+  border: none;
+  border-left: 1.5px solid var(--color-border);
+  border-radius: 0;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  width: auto;
+  min-width: 160px;
+  box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6055' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: var(--space-8);
+}
+
+.search-bar__clear {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: var(--space-2);
+  line-height: 1;
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+}
+.search-bar__clear:hover { background: var(--color-primary-light); color: var(--color-primary); }
+
+/* ── Organization card ── */
+.org-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.org-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.org-card__body {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  flex: 1;
+}
+
+.org-card__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+  line-height: var(--line-height-tight);
+}
+
+.org-card__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--space-3);
+}
+
+.org-card__bene {
+  font-size: var(--font-size-xs);
+  color: var(--color-secondary);
+  margin: 0;
+}
+
+.org-card__meta {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.org-card__regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.org-card__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ── Map popup ── */
+.popup {
+  min-width: 200px;
+}
+
+.popup__region {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  margin: 0 0 var(--space-2);
+}
+
+.popup__name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-2);
+  line-height: var(--line-height-tight);
+}
+
+.popup__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-3);
+  line-height: var(--line-height-base);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-md) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: var(--space-5) !important;
+}
+
+/* ── Cluster icon ── */
+.cluster-wrapper { background: none; border: none; }
+.cluster-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  border: 3px solid white;
+  box-shadow: var(--shadow-md);
+}

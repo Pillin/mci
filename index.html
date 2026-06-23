@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Nacional de Organizaciones de Cuidados, Crianza e Infancia</title>
+  <meta name="description" content="Catastro Nacional de organizaciones que trabajan por el cuidado de la maternidad, la crianza y la infancia en Chile." />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <!-- Tokens must load first -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/atoms.css" />
+  <link rel="stylesheet" href="css/molecules.css" />
+  <link rel="stylesheet" href="css/organisms.css" />
+</head>
+<body>
+
+  <!-- ── Header ────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <div>
+          <p class="site-header__eyebrow">Primer</p>
+          <h1 class="site-header__title">Mapa Nacional de Organizaciones<br>de Cuidados, Crianza e Infancia</h1>
+          <p class="site-header__sub">Catastro Nacional de organizaciones que trabajan por el cuidado de la maternidad, la crianza y la infancia en Chile.</p>
+        </div>
+        <a href="https://forms.gle/5cX1ebQZo9tQSPmt5" target="_blank" rel="noopener" class="site-header__cta">
+          ✦ Registrar mi organización
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Toolbar ───────────────────────────────────── -->
+  <div class="toolbar">
+    <div class="container">
+      <div class="toolbar__inner">
+        <!-- Search bar -->
+        <div class="toolbar__search">
+          <div class="search-bar">
+            <span class="search-bar__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <input type="text" id="search-input" placeholder="Buscar por nombre o descripción…" aria-label="Buscar organizaciones" />
+            <select id="region-filter" aria-label="Filtrar por región">
+              <option value="">Todas las regiones</option>
+            </select>
+            <button id="clear-btn" class="search-bar__clear" aria-label="Limpiar filtros" title="Limpiar">✕</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <span class="toolbar__count" id="result-count" aria-live="polite">Cargando…</span>
+
+        <!-- View toggle -->
+        <div class="toolbar__views" role="group" aria-label="Cambiar vista">
+          <button id="btn-map-view" class="toggle-btn toggle-btn--active">🗺 Mapa</button>
+          <button id="btn-list-view" class="toggle-btn">☰ Lista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main content ──────────────────────────────── -->
+  <main>
+    <div class="container">
+
+      <!-- Map -->
+      <section class="section map-section" id="map-container">
+        <div id="map" role="application" aria-label="Mapa de organizaciones"></div>
+      </section>
+
+      <!-- Cards -->
+      <section class="section cards-section" hidden id="cards-container">
+        <!-- Cards rendered by JS -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ── Modal ─────────────────────────────────────── -->
+  <div id="org-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none">
+    <div class="modal__overlay" id="modal-overlay"></div>
+    <div class="modal__box">
+      <button class="modal__close" id="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Primer Mapa Nacional de Organizaciones de Cuidados, Crianza e Infancia · Chile</p>
+    </div>
+  </footer>
+
+  <!-- CDN scripts (must load before modules) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- App (ES modules) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
