@@ -11,12 +11,12 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 
-  <!-- Tokens must load first -->
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/atoms.css" />
   <link rel="stylesheet" href="css/molecules.css" />
   <link rel="stylesheet" href="css/organisms.css" />
+  <!-- layout.css va al final para que los media queries tengan precedencia -->
+  <link rel="stylesheet" href="css/layout.css" />
 </head>
 <body>
 
@@ -87,7 +87,7 @@
   </main>
 
   <!-- ── Modal ─────────────────────────────────────── -->
-  <div id="org-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none">
+  <div id="org-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none">
     <div class="modal__overlay" id="modal-overlay"></div>
     <div class="modal__box">
       <button class="modal__close" id="modal-close" aria-label="Cerrar">✕</button>
